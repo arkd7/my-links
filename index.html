@@ -57,35 +57,55 @@ p {
 }
 
 /* Кнопки */
-a.button {
+.button {
   display: block;
+  width: 100%;
   margin-top: 18px;
   padding: 19px 12px;
+  border: none;
   border-radius: 14px;
   color: white;
   text-decoration: none;
+  font-family: inherit;
   font-size: 18px;
   font-weight: bold;
+  cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(0,0,0,0.10);
 }
 
-a.button:hover {
+.button:hover {
   transform: translateY(-4px);
   box-shadow: 0 9px 20px rgba(0,0,0,0.16);
 }
 
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Telegram */
 .telegram {
   background: linear-gradient(135deg, #229ed9, #1476bd);
 }
 
+/* ВКонтакте */
+.vk {
+  background: linear-gradient(135deg, #2787f5, #0055cc);
+}
+
+/* B17 */
+.b17 {
+  background: linear-gradient(135deg, #a478d1, #7545b5);
+}
+
+/* Яндекс Диск */
 .disk {
   background: linear-gradient(135deg, #3975d7, #174ea6);
 }
 
+/* Связаться со мной */
 .contact {
   background: linear-gradient(135deg, #36bd91, #16845e);
-  cursor: pointer;
 }
 
 /* Контактная информация */
@@ -106,6 +126,7 @@ a.button:hover {
   text-decoration: none;
 }
 
+/* Анимация появления */
 @keyframes appear {
   from {
     opacity: 0;
@@ -117,6 +138,26 @@ a.button:hover {
   }
 }
 
+/* Адаптация под смартфоны */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  main {
+    padding: 28px 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .button {
+    font-size: 17px;
+    padding: 17px 10px;
+    margin-top: 15px;
+  }
+}
 </style>
 </head>
 
@@ -124,39 +165,68 @@ a.button:hover {
 
 <main>
 
-<h1>Добро пожаловать!</h1>
+  <h1>Добро пожаловать!</h1>
 
-<p>Выберите, куда хотите перейти</p>
+  <p>Выберите, куда хотите перейти</p>
 
-<a class="button telegram"
-href="https://t.me/motorina_psuchology"
-target="_blank">
-✈️ Мой Telegram-канал
-</a>
+  <!-- Telegram -->
+  <a class="button telegram"
+     href="https://t.me/motorina_psuchology"
+     target="_blank"
+     rel="noopener noreferrer">
+    ✈️ Мой Telegram-канал
+  </a>
 
-<a class="button disk"
-href="https://disk.yandex.ru/client/disk?from=tableau_yabro"
-target="_blank">
-☁️ Мой Яндекс Диск
-</a>
+  <!-- ВКонтакте -->
+  <a class="button vk"
+     href="https://vk.ru/motorina_psychology"
+     target="_blank"
+     rel="noopener noreferrer">
+    💙 Я во ВКонтакте
+  </a>
 
-<a class="button contact" onclick="showContact()">
-📞 Связаться со мной
-</a>
+  <!-- B17 -->
+  <a class="button b17"
+     href="https://b17.ru/l_motorina/"
+     target="_blank"
+     rel="noopener noreferrer">
+    🧠 Мой профиль на B17
+  </a>
 
-<div id="contactInfo">
-  <strong>Людмила Николаевна</strong><br>
-  📞 <a href="tel:+79094585433">8 909 458 54 33</a>
-</div>
+  <!-- Яндекс Диск -->
+  <a class="button disk"
+     href="https://disk.yandex.ru/d/N1SSNm3hKy9t9g"
+     target="_blank"
+     rel="noopener noreferrer">
+    ☁️ Мой Яндекс Диск
+  </a>
+
+  <!-- Контакты -->
+  <button class="button contact"
+          type="button"
+          onclick="showContact()"
+          aria-controls="contactInfo"
+          aria-expanded="false">
+    📞 Связаться со мной
+  </button>
+
+  <div id="contactInfo">
+    <strong>Людмила Николаевна</strong><br>
+    📞 <a href="tel:+79094585433">8 909 458 54 33</a>
+  </div>
 
 </main>
 
 <script>
 function showContact() {
   const info = document.getElementById('contactInfo');
+  const button = document.querySelector('.contact');
 
-  info.style.display =
-    info.style.display === 'block' ? 'none' : 'block';
+  const isVisible = info.style.display === 'block';
+
+  info.style.display = isVisible ? 'none' : 'block';
+
+  button.setAttribute('aria-expanded', String(!isVisible));
 }
 </script>
 
